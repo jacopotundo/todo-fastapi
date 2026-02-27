@@ -1,0 +1,83 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# Docker Compose for Todo FastAPI Service
+# ──────────────────────────────────────────────────────────────────────────────
+#
+# Usage:
+#   docker-compose up -d          # Start services
+#   docker-compose down           # Stop services
+#   docker-compose logs -f        # View logs
+#   docker-compose ps             # View status
+#
+
+version: '3.11'
+
+services:
+  # ────────────────────────────────────────────────────────────────────────────
+  # PostgreSQL Database
+  # ────────────────────────────────────────────────────────────────────────────
+  db:
+    image: postgres:16-alpine
+    container_name: todo-fastapi-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1234
+      POSTGRES_DB: todoapp_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - todo-network
+
+  # ────────────────────────────────────────────────────────────────────────────
+  # FastAPI Application
+  # ────────────────────────────────────────────────────────────────────────────
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: todo-fastapi-api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://postgres:1234@db:5432/todoapp_dev
+      JWT_SECRET_KEY: verylongsecretkeyforhs512algorithmthatmustbeatleast32byteslong
+      JWT_ALGORITHM: HS384
+      JWT_EXPIRATION_SECONDS: 86400
+      APP_NAME: Todo Service
+      API_V1_STR: /api/v1
+      DEBUG: "False"
+      SPRING_AUTH_URL: http://host.docker.internal:8080
+      INTERNAL_SERVICE_TOKEN: service-to-service-secret-key
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx; httpx.get('http://localhost:8000/api/v1/health/')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - todo-network
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Volumes
+# ──────────────────────────────────────────────────────────────────────────────
+volumes:
+  postgres_data:
+    driver: local
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Networks
+# ──────────────────────────────────────────────────────────────────────────────
+networks:
+  todo-network:
+    driver: bridge

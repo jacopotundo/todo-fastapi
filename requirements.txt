@@ -1,0 +1,46 @@
+# ─── FastAPI Core ─────────────────────────────────────────────────────────────
+fastapi[standard]>=0.131.0
+uvicorn[standard]>=0.41.0
+watchfiles>=1.1.1
+websockets>=16.0
+
+# ─── Database ─────────────────────────────────────────────────────────────────
+sqlalchemy>=2.0.46
+psycopg2-binary>=2.9.11
+alembic>=1.18.4
+
+# ─── Pydantic ─────────────────────────────────────────────────────────────────
+pydantic>=2.12.5
+pydantic-settings>=2.13.1
+pydantic-extra-types>=2.11.0
+email-validator>=2.3.0
+
+# ─── Security ─────────────────────────────────────────────────────────────────
+python-jose[cryptography]>=3.5.0
+passlib[bcrypt]>=1.7.4
+bcrypt>=5.0.0
+cryptography>=46.0.5
+
+# ─── Configuration ────────────────────────────────────────────────────────────
+python-dotenv>=1.2.1
+
+# ─── Documentation (Sphinx) ───────────────────────────────────────────────────
+sphinx>=9.1.0
+sphinx-rtd-theme>=3.1.0
+sphinx-autodoc-typehints>=3.6.3
+myst-parser>=5.0.0
+PyYAML>=6.0.3
+
+# ─── CLI Tools ────────────────────────────────────────────────────────────────
+rich>=14.3.3
+typer>=0.24.1
+
+# ─── Optional (Performance) ───────────────────────────────────────────────────
+fastar>=0.8.0
+httptools>=0.7.1
+
+# ─── Optional (Monitoring) ────────────────────────────────────────────────────
+sentry-sdk>=2.53.0
+
+# ─── Optional (FastAPI Cloud) ─────────────────────────────────────────────────
+# fastapi-cloud-cli>=0.13.0

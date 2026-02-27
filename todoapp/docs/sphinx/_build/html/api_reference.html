@@ -1,0 +1,715 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API Reference &mdash; Todo FastAPI Service 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=8d563738"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="API Reference" href="modules.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Todo FastAPI Service
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contenuti:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">Todo FastAPI Service - Documentazione</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">API Reference</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">API Reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#module-app.core">Core Module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#config-config-py">Config (config.py)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#database-database-py">Database (database.py)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#security-security-py">Security (security.py)</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-app.models">Models Module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#todo-entity-todo-py">Todo Entity (todo.py)</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-app.schemas">Schemas Module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#todobase">TodoBase</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#todocreate">TodoCreate</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#todoupdate">TodoUpdate</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#todoresponse">TodoResponse</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-app.repositories">Repositories Module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#todorepository">TodoRepository</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-app.services">Services Module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#todoservice">TodoService</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-app.routers.v1.endpoints">Routers Module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#todo-router">Todo Router</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#health-router">Health Router</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-app.dependencies">Dependencies Module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#app.dependencies.get_current_user_email"><code class="docutils literal notranslate"><span class="pre">get_current_user_email()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#app.dependencies.get_todo_service"><code class="docutils literal notranslate"><span class="pre">get_todo_service()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#module-app.main">Main Module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#app.main.app"><code class="docutils literal notranslate"><span class="pre">app</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Todo FastAPI Service</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">API Reference</a></li>
+      <li class="breadcrumb-item active">API Reference</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/api_reference.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="api-reference">
+<h1>API Reference<a class="headerlink" href="#api-reference" title="Link to this heading"></a></h1>
+<p>Documentazione completa di tutti i moduli del progetto Todo FastAPI.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Questa documentazione è <strong>manuale</strong> a causa di incompatità tra Python 3.13 e le dipendenze (FastAPI/Pydantic/SQLAlchemy).
+Quando queste librerie supporteranno pienamente Python 3.13, la documentazione potrà essere autogenerata con autodoc.</p>
+</div>
+<section id="module-app.core">
+<span id="core-module"></span><h2>Core Module<a class="headerlink" href="#module-app.core" title="Link to this heading"></a></h2>
+<section id="config-config-py">
+<h3>Config (config.py)<a class="headerlink" href="#config-config-py" title="Link to this heading"></a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="app.core.Settings">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">app.core.</span></span><span class="sig-name descname"><span class="pre">Settings</span></span><a class="headerlink" href="#app.core.Settings" title="Link to this definition"></a></dt>
+<dd><p>Configurazione dell’applicazione tramite variabili d’ambiente.</p>
+<p>Equivalente Spring: <code class="docutils literal notranslate"><span class="pre">&#64;ConfigurationProperties</span></code></p>
+<p class="rubric">Quando usare la factory</p>
+<p><strong>Progetti piccoli (consigliato):</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Semplificato - senza factory</span>
+<span class="n">settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">()</span>
+</pre></div>
+</div>
+<p><strong>Progetti grandi / Testing:</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Con factory e @lru_cache</span>
+<span class="nd">@lru_cache</span><span class="p">()</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_settings</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Settings</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">Settings</span><span class="p">()</span>
+
+<span class="n">settings</span> <span class="o">=</span> <span class="n">get_settings</span><span class="p">()</span>
+</pre></div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app.core.Settings.DATABASE_URL">
+<span class="sig-name descname"><span class="pre">DATABASE_URL</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">postgresql://postgres:1234&#64;localhost:5432/todoapp_dev</span></span><a class="headerlink" href="#app.core.Settings.DATABASE_URL" title="Link to this definition"></a></dt>
+<dd><p>URL di connessione al database PostgreSQL.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app.core.Settings.JWT_SECRET_KEY">
+<span class="sig-name descname"><span class="pre">JWT_SECRET_KEY</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#app.core.Settings.JWT_SECRET_KEY" title="Link to this definition"></a></dt>
+<dd><p>Chiave segreta per la firma dei token JWT.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app.core.Settings.JWT_ALGORITHM">
+<span class="sig-name descname"><span class="pre">JWT_ALGORITHM</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">HS384</span></span><a class="headerlink" href="#app.core.Settings.JWT_ALGORITHM" title="Link to this definition"></a></dt>
+<dd><p>Algoritmo di firma JWT.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app.core.Settings.APP_NAME">
+<span class="sig-name descname"><span class="pre">APP_NAME</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">Todo</span> <span class="pre">Service</span></span><a class="headerlink" href="#app.core.Settings.APP_NAME" title="Link to this definition"></a></dt>
+<dd><p>Nome dell’applicazione.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app.core.Settings.APP_V1_STR">
+<span class="sig-name descname"><span class="pre">APP_V1_STR</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">/api/v1</span></span><a class="headerlink" href="#app.core.Settings.APP_V1_STR" title="Link to this definition"></a></dt>
+<dd><p>Prefisso per le route API v1.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="app.core.get_settings">
+<span class="sig-prename descclassname"><span class="pre">app.core.</span></span><span class="sig-name descname"><span class="pre">get_settings</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#app.core.Settings" title="app.core.Settings"><span class="pre">Settings</span></a></span></span><a class="headerlink" href="#app.core.get_settings" title="Link to this definition"></a></dt>
+<dd><p>Factory per Settings con pattern singleton (&#64;lru_cache).</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version Per: </span>progetti piccoli
+Per progetti semplici, usa direttamente <code class="docutils literal notranslate"><span class="pre">settings</span> <span class="pre">=</span> <span class="pre">Settings()</span></code> senza factory.</p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Istanza singleton della configurazione</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Le chiamate successive restituiscono la stessa istanza cached (grazie a &#64;lru_cache)</p>
+</div>
+<p class="rubric">Equivalente Spring</p>
+<p>Simile a <code class="docutils literal notranslate"><span class="pre">&#64;Configuration</span></code> + <code class="docutils literal notranslate"><span class="pre">&#64;Bean</span></code> in Spring Boot, ma per progetti piccoli
+puoi usare direttamente <code class="docutils literal notranslate"><span class="pre">Settings()</span></code> senza factory.</p>
+</dd></dl>
+
+</section>
+<section id="database-database-py">
+<h3>Database (database.py)<a class="headerlink" href="#database-database-py" title="Link to this heading"></a></h3>
+<dl class="py data">
+<dt class="sig sig-object py" id="app.core.engine">
+<span class="sig-prename descclassname"><span class="pre">app.core.</span></span><span class="sig-name descname"><span class="pre">engine</span></span><a class="headerlink" href="#app.core.engine" title="Link to this definition"></a></dt>
+<dd><p>Pool di connessioni SQLAlchemy.</p>
+<p>Equivalente Spring: <code class="docutils literal notranslate"><span class="pre">DataSource</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="app.core.SessionLocal">
+<span class="sig-prename descclassname"><span class="pre">app.core.</span></span><span class="sig-name descname"><span class="pre">SessionLocal</span></span><a class="headerlink" href="#app.core.SessionLocal" title="Link to this definition"></a></dt>
+<dd><p>Fabbrica di sessioni database.</p>
+<p>Equivalente Spring: <code class="docutils literal notranslate"><span class="pre">EntityManagerFactory</span></code></p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="app.core.Base">
+<span class="sig-prename descclassname"><span class="pre">app.core.</span></span><span class="sig-name descname"><span class="pre">Base</span></span><a class="headerlink" href="#app.core.Base" title="Link to this definition"></a></dt>
+<dd><p>Classe base per modelli ORM.</p>
+<p>Equivalente Spring: <code class="docutils literal notranslate"><span class="pre">&#64;MappedSuperclass</span></code></p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="app.core.get_db">
+<span class="sig-prename descclassname"><span class="pre">app.core.</span></span><span class="sig-name descname"><span class="pre">get_db</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Iterator</span><span class="p"><span class="pre">[</span></span><span class="pre">Session</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#app.core.get_db" title="Link to this definition"></a></dt>
+<dd><p>Dependency per iniettare la sessione database nei route.</p>
+<p>Equivalente Spring: <code class="docutils literal notranslate"><span class="pre">&#64;Autowired</span> <span class="pre">EntityManager</span></code></p>
+<dl class="field-list simple">
+<dt class="field-odd">Yield<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Session per operazioni CRUD</p>
+</dd>
+</dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>La sessione è chiusa automaticamente dopo la richiesta (yield + finally)</p>
+</div>
+</dd></dl>
+
+</section>
+<section id="security-security-py">
+<h3>Security (security.py)<a class="headerlink" href="#security-security-py" title="Link to this heading"></a></h3>
+<dl class="py function">
+<dt class="sig sig-object py" id="app.core.verify_token">
+<span class="sig-prename descclassname"><span class="pre">app.core.</span></span><span class="sig-name descname"><span class="pre">verify_token</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">token</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span></span></span><a class="headerlink" href="#app.core.verify_token" title="Link to this definition"></a></dt>
+<dd><p>Verifica e decodifica un token JWT generato da Spring Boot.</p>
+<p>Equivalente Spring: <code class="docutils literal notranslate"><span class="pre">JwtDecoder.decode()</span></code></p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>token</strong> (<em>str</em>) – Token JWT (senza prefisso “Bearer “)</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Payload del token con claim ‘sub’ = email</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>HTTPException</strong> – 401 se token invalido o scaduto</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+<section id="module-app.models">
+<span id="models-module"></span><h2>Models Module<a class="headerlink" href="#module-app.models" title="Link to this heading"></a></h2>
+<section id="todo-entity-todo-py">
+<h3>Todo Entity (todo.py)<a class="headerlink" href="#todo-entity-todo-py" title="Link to this heading"></a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="app.models.Todo">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">app.models.</span></span><span class="sig-name descname"><span class="pre">Todo</span></span><a class="headerlink" href="#app.models.Todo" title="Link to this definition"></a></dt>
+<dd><p>Entità Todo per persistenza su database.</p>
+<p>Equivalente Spring: <code class="docutils literal notranslate"><span class="pre">&#64;Entity(name</span> <span class="pre">=</span> <span class="pre">&quot;todos&quot;)</span></code></p>
+<p>Table: <code class="docutils literal notranslate"><span class="pre">todos</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app.models.Todo.id">
+<span class="sig-name descname"><span class="pre">id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#app.models.Todo.id" title="Link to this definition"></a></dt>
+<dd><p>Chiave primaria auto-incrementale.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app.models.Todo.title">
+<span class="sig-name descname"><span class="pre">title</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#app.models.Todo.title" title="Link to this definition"></a></dt>
+<dd><p>Titolo del todo (max 150 caratteri, NOT NULL).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app.models.Todo.description">
+<span class="sig-name descname"><span class="pre">description</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#app.models.Todo.description" title="Link to this definition"></a></dt>
+<dd><p>Descrizione opzionale (max 300 caratteri).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app.models.Todo.priority">
+<span class="sig-name descname"><span class="pre">priority</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></span><a class="headerlink" href="#app.models.Todo.priority" title="Link to this definition"></a></dt>
+<dd><p>Priorità da 1 a 10 (default: 5, NOT NULL).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app.models.Todo.complete">
+<span class="sig-name descname"><span class="pre">complete</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#app.models.Todo.complete" title="Link to this definition"></a></dt>
+<dd><p>Stato completamento (default: False, NOT NULL).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app.models.Todo.owner_email">
+<span class="sig-name descname"><span class="pre">owner_email</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#app.models.Todo.owner_email" title="Link to this definition"></a></dt>
+<dd><p>Email proprietario (NOT NULL, indexed).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Riferimento logico all’utente (non FK database)</p>
+</div>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app.models.Todo.created_at">
+<span class="sig-name descname"><span class="pre">created_at</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">datetime</span></span><a class="headerlink" href="#app.models.Todo.created_at" title="Link to this definition"></a></dt>
+<dd><p>Timestamp creazione (auto-generato).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app.models.Todo.updated_at">
+<span class="sig-name descname"><span class="pre">updated_at</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">datetime</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#app.models.Todo.updated_at" title="Link to this definition"></a></dt>
+<dd><p>Timestamp aggiornamento (auto-update).</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+<section id="module-app.schemas">
+<span id="schemas-module"></span><h2>Schemas Module<a class="headerlink" href="#module-app.schemas" title="Link to this heading"></a></h2>
+<section id="todobase">
+<h3>TodoBase<a class="headerlink" href="#todobase" title="Link to this heading"></a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="app.schemas.TodoBase">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">app.schemas.</span></span><span class="sig-name descname"><span class="pre">TodoBase</span></span><a class="headerlink" href="#app.schemas.TodoBase" title="Link to this definition"></a></dt>
+<dd><p>Schema base con campi comuni per create/update.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app.schemas.TodoBase.title">
+<span class="sig-name descname"><span class="pre">title</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#app.schemas.TodoBase.title" title="Link to this definition"></a></dt>
+<dd><p>Titolo (1-200 caratteri, required)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app.schemas.TodoBase.description">
+<span class="sig-name descname"><span class="pre">description</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#app.schemas.TodoBase.description" title="Link to this definition"></a></dt>
+<dd><p>Descrizione (max 500 caratteri)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app.schemas.TodoBase.priority">
+<span class="sig-name descname"><span class="pre">priority</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></span><a class="headerlink" href="#app.schemas.TodoBase.priority" title="Link to this definition"></a></dt>
+<dd><p>Priorità (1-10, default: 5)</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="todocreate">
+<h3>TodoCreate<a class="headerlink" href="#todocreate" title="Link to this heading"></a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="app.schemas.TodoCreate">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">app.schemas.</span></span><span class="sig-name descname"><span class="pre">TodoCreate</span></span><a class="headerlink" href="#app.schemas.TodoCreate" title="Link to this definition"></a></dt>
+<dd><p>Schema per la creazione di un todo.</p>
+<p>Equivalente Spring: DTO di input</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul class="simple">
+<li><p>Eredita title, description, priority da TodoBase</p></li>
+<li><p>complete è sempre False alla creazione (gestito dal service)</p></li>
+<li><p>owner_email è estratto dal JWT (non dal body)</p></li>
+</ul>
+</div>
+</dd></dl>
+
+</section>
+<section id="todoupdate">
+<h3>TodoUpdate<a class="headerlink" href="#todoupdate" title="Link to this heading"></a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="app.schemas.TodoUpdate">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">app.schemas.</span></span><span class="sig-name descname"><span class="pre">TodoUpdate</span></span><a class="headerlink" href="#app.schemas.TodoUpdate" title="Link to this definition"></a></dt>
+<dd><p>Schema per l’aggiornamento (tutti campi opzionali).</p>
+<p>Equivalente Spring: DTO di update (PATCH-like)</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app.schemas.TodoUpdate.title">
+<span class="sig-name descname"><span class="pre">title</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#app.schemas.TodoUpdate.title" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app.schemas.TodoUpdate.description">
+<span class="sig-name descname"><span class="pre">description</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#app.schemas.TodoUpdate.description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app.schemas.TodoUpdate.priority">
+<span class="sig-name descname"><span class="pre">priority</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#app.schemas.TodoUpdate.priority" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app.schemas.TodoUpdate.complete">
+<span class="sig-name descname"><span class="pre">complete</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#app.schemas.TodoUpdate.complete" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="todoresponse">
+<h3>TodoResponse<a class="headerlink" href="#todoresponse" title="Link to this heading"></a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="app.schemas.TodoResponse">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">app.schemas.</span></span><span class="sig-name descname"><span class="pre">TodoResponse</span></span><a class="headerlink" href="#app.schemas.TodoResponse" title="Link to this definition"></a></dt>
+<dd><p>Schema di risposta per i todo.</p>
+<p>Equivalente Spring: DTO di output</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app.schemas.TodoResponse.id">
+<span class="sig-name descname"><span class="pre">id</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#app.schemas.TodoResponse.id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app.schemas.TodoResponse.title">
+<span class="sig-name descname"><span class="pre">title</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#app.schemas.TodoResponse.title" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app.schemas.TodoResponse.description">
+<span class="sig-name descname"><span class="pre">description</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#app.schemas.TodoResponse.description" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app.schemas.TodoResponse.priority">
+<span class="sig-name descname"><span class="pre">priority</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#app.schemas.TodoResponse.priority" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app.schemas.TodoResponse.complete">
+<span class="sig-name descname"><span class="pre">complete</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#app.schemas.TodoResponse.complete" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app.schemas.TodoResponse.owner_email">
+<span class="sig-name descname"><span class="pre">owner_email</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#app.schemas.TodoResponse.owner_email" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app.schemas.TodoResponse.created_at">
+<span class="sig-name descname"><span class="pre">created_at</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">datetime</span></span><a class="headerlink" href="#app.schemas.TodoResponse.created_at" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app.schemas.TodoResponse.updated_at">
+<span class="sig-name descname"><span class="pre">updated_at</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">datetime</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#app.schemas.TodoResponse.updated_at" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">model_config</span> <span class="pre">=</span> <span class="pre">ConfigDict(from_attributes=True)</span></code> permette conversione da SQLAlchemy</p>
+</div>
+</dd></dl>
+
+</section>
+</section>
+<section id="module-app.repositories">
+<span id="repositories-module"></span><h2>Repositories Module<a class="headerlink" href="#module-app.repositories" title="Link to this heading"></a></h2>
+<section id="todorepository">
+<h3>TodoRepository<a class="headerlink" href="#todorepository" title="Link to this heading"></a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="app.repositories.TodoRepository">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">app.repositories.</span></span><span class="sig-name descname"><span class="pre">TodoRepository</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">db</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Session</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#app.repositories.TodoRepository" title="Link to this definition"></a></dt>
+<dd><p>Repository per operazioni CRUD su Todo.</p>
+<p>Equivalente Spring: <code class="docutils literal notranslate"><span class="pre">JpaRepository&lt;Todo,</span> <span class="pre">Integer&gt;</span></code></p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>db</strong> (<em>Session</em>) – Sessione SQLAlchemy</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="app.repositories.TodoRepository.find_by_owner">
+<span class="sig-name descname"><span class="pre">find_by_owner</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">owner_email</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#app.models.Todo" title="app.models.Todo"><span class="pre">Todo</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#app.repositories.TodoRepository.find_by_owner" title="Link to this definition"></a></dt>
+<dd><p>Trova tutti i todo di un utente.</p>
+<p>SQL: <code class="docutils literal notranslate"><span class="pre">SELECT</span> <span class="pre">*</span> <span class="pre">FROM</span> <span class="pre">todos</span> <span class="pre">WHERE</span> <span class="pre">owner_email</span> <span class="pre">=</span> <span class="pre">?</span></code></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="app.repositories.TodoRepository.find_by_id_and_owner">
+<span class="sig-name descname"><span class="pre">find_by_id_and_owner</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">todo_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">owner_email</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#app.models.Todo" title="app.models.Todo"><span class="pre">Todo</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#app.repositories.TodoRepository.find_by_id_and_owner" title="Link to this definition"></a></dt>
+<dd><p>Trova un todo per ID con verifica ownership.</p>
+<p>SQL: <code class="docutils literal notranslate"><span class="pre">SELECT</span> <span class="pre">*</span> <span class="pre">FROM</span> <span class="pre">todos</span> <span class="pre">WHERE</span> <span class="pre">id</span> <span class="pre">=</span> <span class="pre">?</span> <span class="pre">AND</span> <span class="pre">owner_email</span> <span class="pre">=</span> <span class="pre">?</span></code></p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Todo se trovato, None altrimenti</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="app.repositories.TodoRepository.save">
+<span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">todo</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#app.models.Todo" title="app.models.Todo"><span class="pre">Todo</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#app.models.Todo" title="app.models.Todo"><span class="pre">Todo</span></a></span></span><a class="headerlink" href="#app.repositories.TodoRepository.save" title="Link to this definition"></a></dt>
+<dd><p>Salva o aggiorna un todo.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul class="simple">
+<li><p>Se todo.id è None: INSERT</p></li>
+<li><p>Se todo.id esiste: UPDATE (merge campi)</p></li>
+<li><p>Esegue commit e refresh</p></li>
+</ul>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="app.repositories.TodoRepository.delete">
+<span class="sig-name descname"><span class="pre">delete</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">todo</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#app.models.Todo" title="app.models.Todo"><span class="pre">Todo</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#app.repositories.TodoRepository.delete" title="Link to this definition"></a></dt>
+<dd><p>Elimina un todo.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+<section id="module-app.services">
+<span id="services-module"></span><h2>Services Module<a class="headerlink" href="#module-app.services" title="Link to this heading"></a></h2>
+<section id="todoservice">
+<h3>TodoService<a class="headerlink" href="#todoservice" title="Link to this heading"></a></h3>
+<dl class="py class">
+<dt class="sig sig-object py" id="app.services.TodoService">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">app.services.</span></span><span class="sig-name descname"><span class="pre">TodoService</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">repository</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#app.repositories.TodoRepository" title="app.repositories.TodoRepository"><span class="pre">TodoRepository</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#app.services.TodoService" title="Link to this definition"></a></dt>
+<dd><p>Service per operazioni business sui todo.</p>
+<p>Equivalente Spring: <code class="docutils literal notranslate"><span class="pre">&#64;Service</span></code></p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>repository</strong> (<a class="reference internal" href="#app.repositories.TodoRepository" title="app.repositories.TodoRepository"><em>TodoRepository</em></a>) – Repository per accesso dati</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="app.services.TodoService.get_all_by_user">
+<span class="sig-name descname"><span class="pre">get_all_by_user</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">owner_email</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#app.schemas.TodoResponse" title="app.schemas.TodoResponse"><span class="pre">TodoResponse</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#app.services.TodoService.get_all_by_user" title="Link to this definition"></a></dt>
+<dd><p>Ottiene tutti i todo di un utente.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Lista di todo convertiti in DTO</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="app.services.TodoService.get_by_id">
+<span class="sig-name descname"><span class="pre">get_by_id</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">todo_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">owner_email</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#app.schemas.TodoResponse" title="app.schemas.TodoResponse"><span class="pre">TodoResponse</span></a></span></span><a class="headerlink" href="#app.services.TodoService.get_by_id" title="Link to this definition"></a></dt>
+<dd><p>Ottiene un todo per ID con verifica ownership.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>HTTPException</strong> – 404 se non trovato o accesso negato</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="app.services.TodoService.create">
+<span class="sig-name descname"><span class="pre">create</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">todo_in</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#app.schemas.TodoCreate" title="app.schemas.TodoCreate"><span class="pre">TodoCreate</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">owner_email</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#app.schemas.TodoResponse" title="app.schemas.TodoResponse"><span class="pre">TodoResponse</span></a></span></span><a class="headerlink" href="#app.services.TodoService.create" title="Link to this definition"></a></dt>
+<dd><p>Crea un nuovo todo.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul class="simple">
+<li><p>complete è sempre False alla creazione</p></li>
+<li><p>owner_email è estratto dal JWT (security)</p></li>
+</ul>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="app.services.TodoService.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">todo_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">todo_in</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#app.schemas.TodoUpdate" title="app.schemas.TodoUpdate"><span class="pre">TodoUpdate</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">owner_email</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#app.schemas.TodoResponse" title="app.schemas.TodoResponse"><span class="pre">TodoResponse</span></a></span></span><a class="headerlink" href="#app.services.TodoService.update" title="Link to this definition"></a></dt>
+<dd><p>Aggiorna un todo esistente (PATCH-like).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul class="simple">
+<li><p>Aggiorna solo i campi forniti (exclude_unset=True)</p></li>
+<li><p>Blocca il cambio di owner_email (security)</p></li>
+</ul>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="app.services.TodoService.delete">
+<span class="sig-name descname"><span class="pre">delete</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">todo_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">owner_email</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#app.services.TodoService.delete" title="Link to this definition"></a></dt>
+<dd><p>Elimina un todo.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>HTTPException</strong> – 404 se non trovato</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+<section id="module-app.routers.v1.endpoints">
+<span id="routers-module"></span><h2>Routers Module<a class="headerlink" href="#module-app.routers.v1.endpoints" title="Link to this heading"></a></h2>
+<section id="todo-router">
+<h3>Todo Router<a class="headerlink" href="#todo-router" title="Link to this heading"></a></h3>
+<dl class="py data">
+<dt class="sig sig-object py" id="app.routers.v1.endpoints.router">
+<span class="sig-prename descclassname"><span class="pre">app.routers.v1.endpoints.</span></span><span class="sig-name descname"><span class="pre">router</span></span><a class="headerlink" href="#app.routers.v1.endpoints.router" title="Link to this definition"></a></dt>
+<dd><p>Router per gestione todo.</p>
+<p>Equivalente Spring: <code class="docutils literal notranslate"><span class="pre">&#64;RestController</span></code></p>
+<p>Prefix: <code class="docutils literal notranslate"><span class="pre">/api/v1/todos</span></code></p>
+</dd></dl>
+
+</section>
+<section id="health-router">
+<h3>Health Router<a class="headerlink" href="#health-router" title="Link to this heading"></a></h3>
+<dl class="py data">
+<dt class="sig sig-object py" id="id0">
+<span class="sig-prename descclassname"><span class="pre">app.routers.v1.endpoints.</span></span><span class="sig-name descname"><span class="pre">router</span></span><a class="headerlink" href="#id0" title="Link to this definition"></a></dt>
+<dd><p>Router per health check.</p>
+<p>Prefix: <code class="docutils literal notranslate"><span class="pre">/api/v1/health</span></code></p>
+</dd></dl>
+
+</section>
+</section>
+<section id="module-app.dependencies">
+<span id="dependencies-module"></span><h2>Dependencies Module<a class="headerlink" href="#module-app.dependencies" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="app.dependencies.get_current_user_email">
+<span class="sig-prename descclassname"><span class="pre">app.dependencies.</span></span><span class="sig-name descname"><span class="pre">get_current_user_email</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#app.dependencies.get_current_user_email" title="Link to this definition"></a></dt>
+<dd><p>Estrae l’email dell’utente dal token JWT.</p>
+<p>Equivalente Spring: <code class="docutils literal notranslate"><span class="pre">&#64;AuthenticationPrincipal</span></code></p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Email dell’utente (claim ‘sub’ del JWT)</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>HTTPException</strong> – 401 se token invalido o missing ‘sub’</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="app.dependencies.get_todo_service">
+<span class="sig-prename descclassname"><span class="pre">app.dependencies.</span></span><span class="sig-name descname"><span class="pre">get_todo_service</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">db</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Session</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Depends(get_db)</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#app.services.TodoService" title="app.services.TodoService"><span class="pre">TodoService</span></a></span></span><a class="headerlink" href="#app.dependencies.get_todo_service" title="Link to this definition"></a></dt>
+<dd><p>Factory per TodoService con dependency injection.</p>
+<p>Equivalente Spring: <code class="docutils literal notranslate"><span class="pre">&#64;Autowired</span> <span class="pre">TodoService</span></code></p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>TodoService istanziato con TodoRepository</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-app.main">
+<span id="main-module"></span><h2>Main Module<a class="headerlink" href="#module-app.main" title="Link to this heading"></a></h2>
+<dl class="py data">
+<dt class="sig sig-object py" id="app.main.app">
+<span class="sig-prename descclassname"><span class="pre">app.main.</span></span><span class="sig-name descname"><span class="pre">app</span></span><a class="headerlink" href="#app.main.app" title="Link to this definition"></a></dt>
+<dd><p>Applicazione FastAPI principale.</p>
+<p>Equivalente Spring: <code class="docutils literal notranslate"><span class="pre">&#64;SpringBootApplication</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app.main.title">
+<span class="sig-prename descclassname"><span class="pre">app.main.</span></span><span class="sig-name descname"><span class="pre">title</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">settings.APP_NAME</span></span><a class="headerlink" href="#app.main.title" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app.main.version">
+<span class="sig-prename descclassname"><span class="pre">app.main.</span></span><span class="sig-name descname"><span class="pre">version</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1.0.0</span></span><a class="headerlink" href="#app.main.version" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<p><strong>Router registrati:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">/api/v1/todos</span></code> (TodoRouter)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/api/v1/health</span></code> (HealthRouter)</p></li>
+</ul>
+<p><strong>Endpoint:</strong></p>
+<ul class="simple">
+<li><p>GET / : Health check root</p></li>
+</ul>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="modules.html" class="btn btn-neutral float-left" title="API Reference" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Todo Team.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

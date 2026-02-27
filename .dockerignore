@@ -1,0 +1,29 @@
+# Ambiente virtuale locale
+todoappvenv/
+venv/
+.venv/
+
+# Cache e file temporanei
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# IDE e config locali
+.vscode/
+.idea/
+*.swp
+.env*
+
+# Documentazione e build artifacts
+docs/sphinx/_build/
+docs/source/build/
+*.md
+
+# Git
+.git/
+
+# Docker (non copiare sé stesso)
+Dockerfile
+docker-compose*.yml
